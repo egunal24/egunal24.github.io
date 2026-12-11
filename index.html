@@ -17,7 +17,33 @@
 
     p {
       font-weight: 300;
-      color: #AAAAAA;
+      color: #FFFFFF;
+    }
+
+    /* Bootstrap adds space under every <p>; drop it on the last one
+       so cards have equal padding top and bottom */
+    .card-body > :last-child {
+      margin-bottom: 0;
+    }
+
+    /* Image blocks: 3 wide by 4 tall */
+    .photo-block {
+      aspect-ratio: 3 / 4;
+      border-radius: var(--bs-card-border-radius);
+      overflow: hidden;
+      background: var(--bs-dark-bg-subtle);
+      border: 2px dashed var(--bs-border-color);
+    }
+
+    .photo-block img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* fills the block, cropping instead of stretching */
+      display: block;
+    }
+
+    .photo-block:has(img) {
+      border: none;
     }
 
     .nav-icon {
@@ -48,12 +74,28 @@
   <div class="container mt-4">
     <div class="card bg-dark-subtle">
       <div class="card-body m-2 text-start">
-        <p>Welcome! I am Ege Ünal (sometimes colloquially MrEarth), a junior computer science student at Koç University. This is my website where I showcase stuff I've made and
-          other things I've been up to.
-          <br>I identify myself as an aspiring effective altruist, I'm interested in game development, computer graphics, embedded systems and so much more.
-          I am also an amateur photographer and tech enthusiast.
+        <p>Welcome! I am Ege Ünal (sometimes colloquially MrEarth), a junior computer science student at Koç University. This is my website where I showcase stuff I've been up to.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container mt-4">
+    <div class="card bg-dark-subtle">
+      <div class="card-body m-2 text-start">
+        <p>I call myself an aspiring effective altruist. This means that I try to do the most good with the resources available to me. Sustainability, renewable energy and more livable cities
+          are very important to me and I'd like to shape my career in alignment with my principles and interests.
+          <br> I also have a lot of interests: I make virtual airplanes sometimes, I solve Rubik's cubes quite fast, I play the guitar, do amateur photography and I'm also a big gamer.
+          I'm also a big computer guy. I'm interested in computer graphics and I'm currently working on high performance computing research.
+          <br> I am also not <em>huge</em> on LLMs, I see their uses and use them in my day to day life, but I feel their negative influence on my learning so I try to keep it at a minimum.
         </p>
       </div>
+    </div>
+  </div>
+  <div class="container my-4">
+    <div class="row g-3">
+      <!-- To add a picture, put it inside a block, e.g. <img src="images/photo1.jpg" alt="..."> -->
+      <div class="col-4"><div class="photo-block"></div></div>
+      <div class="col-4"><div class="photo-block"></div></div>
+      <div class="col-4"><div class="photo-block"></div></div>
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmqVwzBNSSGZAqXA0t7oFf/oPb9" crossorigin="anonymous"></script>
