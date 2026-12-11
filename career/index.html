@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>career | earthworld</title>
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <style>
+
+    body {
+      font-family: 'Figtree', sans-serif;
+    }
+
+    p, li {
+      font-weight: 300;
+      color: #FFFFFF;
+    }
+
+    /* Bootstrap adds space under every <p>/<ul>; drop it on the last one
+       so cards have equal padding top and bottom */
+    .card-body > :last-child {
+      margin-bottom: 0;
+    }
+
+    /* Same fix for each job/school block inside a card */
+    .entry > :last-child {
+      margin-bottom: 0;
+    }
+
+    /* Company / school logos next to their names */
+    .org-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px; /* softens the square Koç logo; the round Buluttan one is unaffected */
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .nav-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+</style>
+</head>
+<body>
+  <nav class="navbar bg-dark-subtle">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html"><img src="../images/logo.jpg" alt="" width="32" height="32" class="rounded-circle">earthworld</a>
+      <div class="d-flex align-items-center gap-3">
+        <a class="nav-link nav-icon" href="https://github.com/egunal24" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        <a class="nav-link nav-icon" href="https://www.linkedin.com/in/ege-%C3%BCnal-80363729b/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <div class="dropdown">
+          <button class="btn nav-icon border-0 px-1" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu">
+            <i class="bi bi-list"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="../index.html">Home</a></li>
+            <li><a class="dropdown-item" href="../blog/index.html">Blog</a></li>
+            <li><a class="dropdown-item" href="../career/index.html">Career</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="container mt-4">
+    <div class="card bg-dark-subtle">
+      <div class="card-body m-2 text-start">
+        <h2 class="h5 mb-3">About me</h2>
+        <p>Welcome to my career page! This page effectively parallels my CV. I am an engineering bachelor's student and researcher at Koç University. I'm seeking work where I can make a positive impact on the world through sectors such as renewable energy and public transportation. I'm also interested in high performance computing and computer graphics. I communicate effectively, work well within a team, and learn quickly.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container mt-4">
+    <div class="card bg-dark-subtle">
+      <div class="card-body m-2 text-start">
+        <h2 class="h5 mb-3">Education</h2>
+        <div class="entry">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2"><div class="d-flex align-items-center gap-2"><img src="../images/logos/koc.png" alt="" class="org-logo"><h3 class="h6 mb-0">Koç University: Computer Science &amp; Electrical Engineering Double Major</h3></div></div>
+          <ul>
+            <li>3.87 GPA &amp; 100% Merit Tuition Scholarship</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container mt-4">
+    <div class="card bg-dark-subtle">
+      <div class="card-body m-2 text-start">
+        <h2 class="h5 mb-3">Experience</h2>
+        <div class="entry mb-4">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2"><div class="d-flex align-items-center gap-2"><img src="../images/logos/buluttan.png" alt="" class="org-logo"><h3 class="h6 mb-0">Buluttan Weather Intelligence</h3></div><span class="small text-body-secondary">June 2026 – Present</span></div>
+          <p class="fw-semibold mb-1">Junior Researcher</p>
+          <ul>
+            <li>Conducted research into how pretraining and model architecture affect wind power generation forecasting</li>
+            <li>Architected and trained XGBoost and neural network ML models from scratch</li>
+          </ul>
+          <p class="fw-semibold mb-1">ML Engineer</p>
+          <ul>
+            <li>Trained machine learning models to predict the energy production of all major wind power plants in Turkey</li>
+            <li>Engineered continuous inference, delivery, evaluation and retraining pipelines to automate and scale models</li>
+            <li>Orchestrated model inference pipelines on AWS using ECS, SQS, EventBridge Scheduler and CloudWatch</li>
+            <li>Ran A/B tests on production forecasting models, benchmarking variants against live baselines for deployment decisions</li>
+            <li>Enhanced model performance through data preprocessing, feature engineering and custom loss function optimization</li>
+          </ul>
+          <p class="fw-semibold mb-1">Business Development Intern</p>
+          <ul>
+            <li>Ran performance dashboards and analyses on Turkish wind and solar power plant production data, identifying patterns and troubleshooting</li>
+            <li>Developed Python software to synchronize BigQuery &amp; Notion databases</li>
+            <li>Architected and created Notion databases for the Business Development team to use as CRMs</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2"><div class="d-flex align-items-center gap-2"><img src="../images/logos/koc.png" alt="" class="org-logo"><h3 class="h6 mb-0">Koç University</h3></div><span class="small text-body-secondary">February 2025 – June 2026</span></div>
+          <p class="fw-semibold mb-1">Undergraduate Teaching Assistant</p>
+          <ul>
+            <li>Aided teaching in introductory Python, holding 4–5 review sessions with 50+ participants each</li>
+          </ul>
+          <p class="fw-semibold mb-1">KOLT (Koç Office of Learning and Teaching) Peer Tutor</p>
+          <ul>
+            <li>Held 1-on-1 peer tutoring sessions for academic writing, helping 10+ students over the semester</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container mt-4">
+    <div class="card bg-dark-subtle">
+      <div class="card-body m-2 text-start">
+        <h2 class="h5 mb-3">Languages, skills &amp; awards</h2>
+        <p><span class="fw-semibold">Languages:</span> Turkish (native), English (native proficiency)</p>
+        <p><span class="fw-semibold">Technical skills:</span> Product Management, ML Operations, Amazon Web Services (AWS), BigQuery, Fargate, Python, C, Git, Java, Lua, GitHub, Siemens NX, Blender</p>
+        <p><span class="fw-semibold">Awards:</span> Placed 60th in Turkey's University Entrance Exam (YKS)</p>
+      </div>
+    </div>
+  </div>
+  <div class="container my-4">
+    <div class="card bg-dark-subtle">
+      <div class="card-body m-2 text-start">
+        <h2 class="h5 mb-3">Activities</h2>
+        <p><span class="fw-semibold">Hobbies:</span> Photography, music &amp; playing guitar, Rubik's Cube speedsolving, modelling virtual aircraft online</p>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

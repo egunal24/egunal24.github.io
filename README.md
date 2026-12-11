@@ -8,6 +8,7 @@ My personal website, live at [egunal24.github.io](https://egunal24.github.io). I
 |---|---|
 | `index.html` | Home page |
 | `blog/` | Blog list (`index.html`) and one HTML file per post |
+| `career/` | Career page |
 | `nsirin23/` | Birthday page |
 | `images/` | Photos, logo and favicons |
 | `_tools/` | Blog post tooling (folders starting with `_` aren't published) |
