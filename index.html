@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>earthworld</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
@@ -33,6 +35,11 @@
       overflow: hidden;
       background: var(--bs-dark-bg-subtle);
       border: 2px dashed var(--bs-border-color);
+    }
+
+    /* <picture> wraps each photo; let the <img> size itself to the block */
+    .photo-block picture {
+      display: contents;
     }
 
     .photo-block img {
@@ -121,9 +128,9 @@
       <div class="card-body m-2">
         <div class="row g-3">
           <!-- To add a picture, put it inside a block, e.g. <img src="images/photo1.jpg" alt="..."> -->
-          <div class="col-4"><div class="photo-block"><img src="images/volcano-heli.jpg" style="object-position: 55% center;" alt="Low-poly helicopter flying past an erupting volcano"></div></div>
-          <div class="col-4"><div class="photo-block"><img src="images/h125.jpg" style="object-position: 62% center;" alt="Low-poly gray helicopter flying over a forest with mountains behind"></div></div>
-          <div class="col-4"><div class="photo-block"><img src="images/rescue-heli.jpg" style="object-position: 43% center;" alt="Low-poly red and white rescue helicopter hovering over an airfield"></div></div>
+          <div class="col-4"><div class="photo-block"><picture><source srcset="images/volcano-heli.webp" type="image/webp"><img src="images/volcano-heli.jpg" style="object-position: 55% center;" loading="lazy" decoding="async" alt="Stormworks Alouette 2 flying past an erupting volcano"></picture></div></div>
+          <div class="col-4"><div class="photo-block"><picture><source srcset="images/h125.webp" type="image/webp"><img src="images/h125.jpg" style="object-position: 62% center;" loading="lazy" decoding="async" alt="Stormworks H125/AS350 helicopter flying over a forest with mountains behind"></picture></div></div>
+          <div class="col-4"><div class="photo-block"><picture><source srcset="images/rescue-heli.webp" type="image/webp"><img src="images/rescue-heli.jpg" style="object-position: 43% center;" loading="lazy" decoding="async" alt="Stormworks seahawk helicopter hovering over an airfield"></picture></div></div>
         </div>
         <p class="small mt-3">Some of the helicopters I made in Stormworks. Tens of thousands of people have downloaded them!</p>
       </div>
@@ -139,7 +146,7 @@
     document.querySelectorAll('.photo-block img').forEach(img => {
       img.tabIndex = 0; // reachable with the keyboard too
       const open = () => {
-        lightboxImg.src = img.src;
+        lightboxImg.src = img.currentSrc || img.src; // the AVIF or JPEG the browser chose
         lightboxImg.alt = img.alt;
         lightbox.showModal();
       };
