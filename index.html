@@ -46,6 +46,32 @@
       border: none;
     }
 
+    .photo-block img {
+      cursor: zoom-in;
+    }
+
+    /* Full-screen photo viewer */
+    #lightbox {
+      padding: 0;
+      border: none;
+      background: transparent;
+      max-width: 100vw;
+      max-height: 100vh;
+      cursor: zoom-out;
+    }
+
+    #lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.9);
+    }
+
+    #lightbox img {
+      display: block;
+      max-width: 95vw;
+      max-height: 95vh;
+      object-fit: contain; /* whole photo, no cropping */
+      border-radius: var(--bs-card-border-radius);
+    }
+
     .nav-icon {
       font-size: 1.4rem;
       line-height: 1;
@@ -103,6 +129,27 @@
       </div>
     </div>
   </div>
+  <dialog id="lightbox"><img src="" alt=""></dialog>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmqVwzBNSSGZAqXA0t7oFf/oPb9" crossorigin="anonymous"></script>
+  <script>
+    // Click a photo to view it full-screen; click anywhere or press Esc to close.
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+
+    document.querySelectorAll('.photo-block img').forEach(img => {
+      img.tabIndex = 0; // reachable with the keyboard too
+      const open = () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.showModal();
+      };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+
+    lightbox.addEventListener('click', () => lightbox.close());
+  </script>
 </body>
 </html>
