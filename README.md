@@ -1,0 +1,66 @@
+# earthworld
+
+My personal website, live at [egunal24.github.io](https://egunal24.github.io). It's plain HTML with Bootstrap, served by GitHub Pages from the `main` branch.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | Home page |
+| `blog/` | Blog list (`index.html`) and one HTML file per post |
+| `nsirin23/` | Birthday page |
+| `images/` | Photos, logo and favicons |
+| `_tools/` | Blog post tooling (folders starting with `_` aren't published) |
+
+Pages use relative links, so you can preview them by opening the HTML files directly in a browser.
+
+## Writing a blog post
+
+Posts are written in Obsidian and converted with a script that keeps the text and turns callouts into icon boxes. It doesn't bring along Obsidian's styling.
+
+### Requirements
+
+- Python 3
+- [Pandoc](https://pandoc.org): `brew install pandoc`
+
+### Publish a note
+
+```sh
+python3 _tools/make_post.py "/path/to/vault/My Note.md"
+```
+
+This creates `blog/YYYY-MM-DD.html` with today's date and adds a link to it at the top of the list on `blog/index.html`. Commit and push to put it live.
+
+| Option | Effect |
+|---|---|
+| `--title "..."` | Post title. Defaults to the note's file name. |
+| `--date YYYY-MM-DD` | Post date. Defaults to today. |
+| `--force` | Overwrite an existing post for that date, e.g. after editing the note. Its link is updated, not duplicated. |
+| `--dry-run` | Print the converted HTML without writing any files. |
+
+Posts are named after their date, so there can only be one post per day.
+
+### How notes are converted
+
+| Obsidian | On the site |
+|---|---|
+| Text, headings, lists, tables, code, `- [ ]` tasks | Kept |
+| `==highlight==` | `<mark>` highlight |
+| `> [!warning] Title` callouts | Box with a matching [Bootstrap Icon](https://icons.getbootstrap.com) and colored border |
+| `[[Note]]` / `[[Note\|text]]` | Plain text |
+| `![[embeds]]`, `%% comments %%`, frontmatter | Removed |
+| Single line breaks | Kept as line breaks, as in Obsidian |
+
+Images in posts aren't supported yet.
+
+### Files
+
+- `_tools/make_post.py`: the script
+- `_tools/obsidian.lua`: Pandoc filter for callouts, wiki links and embeds
+- `_tools/post-template.html`: page layout for posts. `{{TITLE}}`, `{{DATE}}` and `{{CONTENT}}` are filled in by the script.
+
+The blog list must keep this comment inside its `<ul>`, because the script adds new links right below it:
+
+```html
+<!-- posts: newest first (added by _tools/make_post.py) -->
+```
