@@ -1,0 +1,139 @@
+/* Styles for blog posts made by _tools/make_post.py.
+   Every post links this file, so changes here apply to all posts. */
+
+/* ---------- Code ---------- */
+
+code, pre, kbd {
+  font-family: 'Google Sans Mono', ui-monospace, monospace;
+}
+
+/* `inline code` */
+:not(pre) > code {
+  color: inherit;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* fenced code blocks */
+pre {
+  background: rgba(0, 0, 0, 0.35);
+  color: #e6e6e6;
+  padding: 1rem;
+  border-radius: var(--bs-border-radius);
+  overflow-x: auto;
+  font-size: 0.875em;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+pre code {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Pandoc wraps highlighted code in div.sourceCode and gives each line an empty anchor */
+div.sourceCode { margin-bottom: 1rem; }
+div.sourceCode > pre { margin-bottom: 0; }
+pre > code.sourceCode > span { display: inline; }
+pre > code.sourceCode > span > a:first-child { text-decoration: none; }
+
+/* Syntax colors (Pandoc's "breezedark" theme) */
+code span.al { color: #95da4c; background-color: #4d1f24; font-weight: bold; } /* Alert */
+code span.an { color: #3f8058; } /* Annotation */
+code span.at { color: #2980b9; } /* Attribute */
+code span.bn { color: #f67400; } /* BaseN */
+code span.bu { color: #7f8c8d; } /* BuiltIn */
+code span.cf { color: #fdbc4b; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #3daee9; } /* Char */
+code span.cn { color: #27aeae; font-weight: bold; } /* Constant */
+code span.co { color: #7a7c7d; } /* Comment */
+code span.cv { color: #7f8c8d; } /* CommentVar */
+code span.do { color: #a43340; } /* Documentation */
+code span.dt { color: #2980b9; } /* DataType */
+code span.dv { color: #f67400; } /* DecVal */
+code span.er { color: #da4453; text-decoration: underline; } /* Error */
+code span.ex { color: #0099ff; font-weight: bold; } /* Extension */
+code span.fl { color: #f67400; } /* Float */
+code span.fu { color: #8e44ad; } /* Function */
+code span.im { color: #27ae60; } /* Import */
+code span.in { color: #c45b00; } /* Information */
+code span.kw { color: #cfcfc2; font-weight: bold; } /* Keyword */
+code span.op { color: #cfcfc2; } /* Operator */
+code span.ot { color: #27ae60; } /* Other */
+code span.pp { color: #27ae60; } /* Preprocessor */
+code span.re { color: #2980b9; background-color: #153042; } /* RegionMarker */
+code span.sc { color: #3daee9; } /* SpecialChar */
+code span.ss { color: #da4453; } /* SpecialString */
+code span.st { color: #f44f4f; } /* String */
+code span.va { color: #27aeae; } /* Variable */
+code span.vs { color: #da4453; } /* VerbatimString */
+code span.wa { color: #da4453; } /* Warning */
+
+/* ---------- Tables ---------- */
+
+table {
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.4rem 0.9rem;
+  border-bottom: 1px solid var(--bs-border-color);
+  color: #fff;
+  font-weight: 300;
+}
+
+th {
+  font-weight: 600;
+  border-bottom-width: 2px;
+}
+
+/* ---------- Footnotes, tasks, quotes ---------- */
+
+.footnotes {
+  font-size: 0.875em;
+}
+
+.footnotes hr {
+  margin: 1.5rem 0 1rem;
+}
+
+.footnotes ol { margin-bottom: 0; } /* footnotes end the post; avoid extra space at the card's bottom */
+.footnotes ol > li > p { margin-bottom: 0.25rem; }
+
+.footnote-back { text-decoration: none; }
+
+ul.task-list {
+  list-style: none;
+  padding-left: 0.5rem;
+}
+
+ul.task-list input[type="checkbox"] {
+  margin-right: 0.5rem;
+  pointer-events: none; /* they're display-only */
+}
+
+blockquote {
+  border-left: 3px solid var(--bs-border-color);
+  padding-left: 1rem;
+}
+
+/* ---------- Obsidian callouts (made by _tools/obsidian.lua) ---------- */
+
+.callout {
+  --callout: var(--bs-info);
+  border-left: 3px solid var(--callout);
+  background: color-mix(in srgb, var(--callout) 10%, transparent);
+  border-radius: var(--bs-border-radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.callout-title { color: var(--callout); margin-bottom: 0.25rem; }
+.callout > :last-child { margin-bottom: 0; }
+.callout-tip, .callout-hint, .callout-important, .callout-success, .callout-check, .callout-done { --callout: var(--bs-success); }
+.callout-warning, .callout-caution, .callout-attention { --callout: var(--bs-warning); }
+.callout-failure, .callout-fail, .callout-missing, .callout-danger, .callout-error, .callout-bug { --callout: var(--bs-danger); }
+.callout-example, .callout-quote, .callout-cite, .callout-question, .callout-help, .callout-faq,
+.callout-abstract, .callout-summary, .callout-tldr { --callout: var(--bs-secondary-color); }

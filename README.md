@@ -59,6 +59,7 @@ Images in posts aren't supported yet.
 - `_tools/make_post.py`: the script
 - `_tools/obsidian.lua`: Pandoc filter for callouts, wiki links and embeds
 - `_tools/post-template.html`: page layout for posts. `{{TITLE}}`, `{{DATE}}` and `{{CONTENT}}` are filled in by the script.
+- `blog/post.css`: styles shared by all posts (code blocks, syntax colors, tables, footnotes, callouts). Edits apply to existing posts without regenerating them.
 
 The blog list must keep this comment inside its `<ul>`, because the script adds new links right below it:
 
