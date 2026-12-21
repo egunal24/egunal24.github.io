@@ -120,6 +120,42 @@ blockquote {
   padding-left: 1rem;
 }
 
+/* ---------- Images ---------- */
+
+.card-body img:not(.rounded-circle) {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--bs-border-radius);
+}
+
+/* ---------- Embedded notes: ![[Note]], ![[Note#Heading]], ![[Note#^block]] ---------- */
+
+.embed {
+  border-left: 3px solid var(--bs-border-color);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--bs-border-radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.embed-title {
+  color: var(--bs-secondary-color);
+  font-size: 0.875em;
+  margin-bottom: 0.5rem;
+}
+.embed-title p { color: inherit; margin-bottom: 0; }
+.embed > :last-child { margin-bottom: 0; }
+
+/* ---------- [[Links]] as numbered references ---------- */
+
+sup.ref a { text-decoration: none; }
+
+.references {
+  font-size: 0.875em;
+}
+.references hr { margin: 1.5rem 0 1rem; }
+.references-title { margin-bottom: 0.25rem; }
+.references ol { margin-bottom: 0; }
+
 /* ---------- Obsidian callouts (made by _tools/obsidian.lua) ---------- */
 
 .callout {

@@ -1,7 +1,7 @@
 -- Pandoc Lua filter: Obsidian-flavoured Markdown -> plain HTML for earthworld.
 --   * > [!type] Title    callouts  -> <div class="callout callout-type"> with a Bootstrap Icon
---   * [[Note]] / [[Note|text]]     -> just the text (those notes don't exist on the site)
---   * ![[embed]]                   -> removed
+--   * [[Note]] / [[Note|text]]     -> the text plus a numbered reference, listed at the end
+--   * ![[embed]]                   -> removed (make_post.py resolves the ones it supports first)
 
 -- Obsidian callout type -> Bootstrap Icons name (https://icons.getbootstrap.com)
 local ICONS = {
@@ -90,7 +90,35 @@ local function is_wikilink(el)
     and (el.classes:includes('wikilink') or el.title == 'wikilink')
 end
 
--- [[Note|text]] -> text; ![[embed]] -> nothing
+-- Wiki links become numbered references, listed at the end of the post.
+local refs, ref_number = pandoc.List {}, {}
+
+local function url_decode(s)
+  return (s:gsub('%%(%x%x)', function(h) return string.char(tonumber(h, 16)) end))
+end
+
+local function html_escape(s)
+  return (s:gsub('&', '&amp;'):gsub('<', '&lt;'):gsub('>', '&gt;'):gsub('"', '&quot;'))
+end
+
+-- "Note#Heading" -> "Note › Heading"; "Note#^block" -> "Note"
+local function display_name(target)
+  local name = target:gsub('#%^.*$', '')
+  name = name:gsub('#', ' › ')
+  return name
+end
+
+local function reference(target)
+  if not ref_number[target] then
+    refs:insert(target)
+    ref_number[target] = #refs
+  end
+  local n = ref_number[target]
+  return pandoc.RawInline('html', string.format('<sup class="ref"><a href="#ref-%d">%d</a></sup>', n, n))
+end
+
+-- [[Note|text]] -> text + reference number; leftover ![[embed]] -> nothing
+-- (make_post.py already turned the embeds it understands into content)
 function Inlines(inls)
   local out = pandoc.List {}
   for _, el in ipairs(inls) do
@@ -103,11 +131,30 @@ function Inlines(inls)
         prev.text = prev.text:sub(1, -2)
         if prev.text == '' then out:remove() end
       else
-        out:extend(el.content)
+        local target = url_decode(el.target)
+        if pandoc.utils.stringify(el.content) == target then
+          out:insert(pandoc.Str(display_name(target)))   -- no alias: show it like Obsidian does
+        else
+          out:extend(el.content)                         -- [[Note|alias]]: show the alias
+        end
+        out:insert(reference(target))
       end
     else
       out:insert(el)
     end
   end
   return out
+end
+
+-- Append the reference list after the post's content.
+function Pandoc(doc)
+  if #refs == 0 then return nil end
+  local items = {}
+  for i, target in ipairs(refs) do
+    items[#items + 1] = string.format('<li id="ref-%d">%s</li>', i, html_escape(display_name(target)))
+  end
+  doc.blocks:insert(pandoc.RawBlock('html',
+    '<section class="references">\n<hr />\n<p class="references-title">Referenced notes</p>\n<ol>\n'
+    .. table.concat(items, '\n') .. '\n</ol>\n</section>'))
+  return doc
 end

@@ -45,14 +45,18 @@ Posts are named after their date, so there can only be one post per day.
 
 | Obsidian | On the site |
 |---|---|
-| Text, headings, lists, tables, code, `- [ ]` tasks | Kept |
+| Text, headings, lists, tables, code, `- [ ]` tasks, footnotes | Kept |
 | `==highlight==` | `<mark>` highlight |
+| `^[inline footnote]` | Regular footnote at the end of the post |
+| Bare URLs | Clickable links, as in Obsidian |
 | `> [!warning] Title` callouts | Box with a matching [Bootstrap Icon](https://icons.getbootstrap.com) and colored border |
-| `[[Note]]` / `[[Note\|text]]` | Plain text |
-| `![[embeds]]`, `%% comments %%`, frontmatter | Removed |
+| `[[Note]]` / `[[Note\|text]]` / `[[Note#Heading]]` | The text, plus a numbered reference to a "Referenced notes" list at the end |
+| `![[Note]]`, `![[Note#Heading]]`, `![[Note#^block-id]]` | That note, section or block pulled in from the vault, in a quote-style box with its name |
+| `![[image.webp]]`, `![[image.webp\|400]]` | Copied to `blog/media/YYYY-MM-DD/` and shown, at the given width if there is one |
+| `^block-ids`, `%% comments %%`, frontmatter | Removed |
 | Single line breaks | Kept as line breaks, as in Obsidian |
 
-Images in posts aren't supported yet.
+Embeds are looked up in the vault the note belongs to (the folder above it that contains `.obsidian/`), the same way Obsidian resolves names. Anything that can't be shown, such as a missing note or an Excalidraw drawing, is left out with a `warning:` line in the terminal. Re-running with `--force` replaces that post's `blog/media/` folder, so images the note no longer uses are removed.
 
 ### Files
 
