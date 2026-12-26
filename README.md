@@ -1,6 +1,6 @@
 # earthworld
 
-My personal website, live at [egunal24.github.io](https://egunal24.github.io). It's plain HTML with Bootstrap, served by GitHub Pages from the `main` branch.
+My personal website, live at [egeunal.net](https://egeunal.net). It's plain HTML with Bootstrap, served by GitHub Pages from the `main` branch.
 
 ## Layout
 
@@ -13,7 +13,11 @@ My personal website, live at [egunal24.github.io](https://egunal24.github.io). I
 | `images/` | Photos, logo and favicons |
 | `_tools/` | Blog post tooling (folders starting with `_` aren't published) |
 
-Pages use relative links, so you can preview them by opening the HTML files directly in a browser.
+Links point at folders (`blog/`, `career/`), which needs a web server to open each folder's `index.html`. To preview locally, run this in the project folder and visit http://localhost:8000:
+
+```sh
+python3 -m http.server
+```
 
 ## Writing a blog post
 
