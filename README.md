@@ -9,6 +9,7 @@ My personal website, live at [egeunal.net](https://egeunal.net). It's plain HTML
 | `index.html` | Home page |
 | `blog/` | Blog list (`index.html`) and one HTML file per post |
 | `career/` | Career page |
+| `2027/` | 2027 page, with `games/` and `books/` pages made by the script's manual mode |
 | `nsirin23/` | Birthday page |
 | `images/` | Photos, logo and favicons |
 | `_tools/` | Blog post tooling (folders starting with `_` aren't published) |
@@ -40,10 +41,21 @@ This creates `blog/YYYY-MM-DD.html` with today's date and adds a link to it at t
 |---|---|
 | `--title "..."` | Post title. Defaults to the note's file name. |
 | `--date YYYY-MM-DD` | Post date. Defaults to today. |
+| `--m FOLDER` | Manual mode: write `FOLDER/index.html` instead of a blog post (see below). |
 | `--force` | Overwrite an existing post for that date, e.g. after editing the note. Its link is updated, not duplicated. |
 | `--dry-run` | Print the converted HTML without writing any files. |
 
 Posts are named after their date, so there can only be one post per day.
+
+### Make a standalone page (manual mode)
+
+The same converter can make an ordinary page that isn't a blog post:
+
+```sh
+python3 _tools/make_post.py "/path/to/vault/Games.md" --m 2027/games
+```
+
+This writes `2027/games/index.html` (the page is at `/2027/games/`), with the same look as a post. The blog list isn't touched and no date is shown unless you pass `--date`. A page inside another folder, like `2027/games`, gets a small back-arrow button linking to its parent folder. Images go to `2027/games/media/`. The folder is relative to the site root and can be any depth. Use `--force` to regenerate the page after editing the note, and `--title` to change its heading. Folders starting with `_` or `.` are refused because GitHub Pages wouldn't publish them.
 
 ### How notes are converted
 
@@ -66,8 +78,8 @@ Embeds are looked up in the vault the note belongs to (the folder above it that 
 
 - `_tools/make_post.py`: the script
 - `_tools/obsidian.lua`: Pandoc filter for callouts, wiki links and embeds
-- `_tools/post-template.html`: page layout for posts. `{{TITLE}}`, `{{DATE}}` and `{{CONTENT}}` are filled in by the script.
-- `blog/post.css`: styles shared by all posts (code blocks, syntax colors, tables, footnotes, callouts). Edits apply to existing posts without regenerating them.
+- `_tools/post-template.html`: page layout for posts and manual pages. The script fills in `{{TITLE}}`, `{{HEADER}}` (title and date), `{{CONTENT}}` and `{{ROOT}}` (the `../` prefix back to the site root, which depends on how deep the page is).
+- `blog/post.css`: styles shared by all posts and manual pages (code blocks, syntax colors, tables, footnotes, callouts). Edits apply to existing posts without regenerating them.
 
 The blog list must keep this comment inside its `<ul>`, because the script adds new links right below it:
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn an Obsidian note into an earthworld blog post.
+"""Turn an Obsidian note into an earthworld blog post (or, with --m, a standalone page).
 
     python3 _tools/make_post.py "/path/to/Vault/My Note.md"
 
@@ -11,10 +11,19 @@ Embeds are resolved against the vault (the folder above the note that has .obsid
     ![[picture.webp|400]]                                    -> copied to blog/media/YYYY-MM-DD/
     [[Other Note]] links                                     -> numbered references at the end
 
+Manual mode makes a standalone page instead of a blog post:
+
+    python3 _tools/make_post.py "/path/to/Vault/Games.md" --m 2027/games
+
+writes 2027/games/index.html (images go to 2027/games/media/). The blog index
+is not touched and no date is shown unless you pass --date. A page inside
+another folder (2027/games) gets a back-arrow button linking to its parent.
+
 Options:
     --title "..."      post title (default: the note's file name)
-    --date YYYY-MM-DD  post date (default: today)
-    --force            overwrite an existing post for that date (e.g. after editing the note)
+    --date YYYY-MM-DD  post date (default: today; in manual mode, no date shown)
+    --m FOLDER         manual mode: write FOLDER/index.html (FOLDER is relative to the site root)
+    --force            overwrite an existing post/page (e.g. after editing the note)
     --dry-run          print the converted HTML instead of writing files
 
 Needs pandoc (brew install pandoc).
@@ -289,7 +298,10 @@ def main() -> None:
     ap.add_argument('note', type=Path, help='path to the .md note')
     ap.add_argument('--title', help="post title (default: the note's file name)")
     ap.add_argument('--date', help='YYYY-MM-DD (default: today)')
-    ap.add_argument('--force', action='store_true', help='overwrite an existing post for that date')
+    ap.add_argument('--m', '--manual', dest='manual', metavar='FOLDER',
+                    help='manual mode: write FOLDER/index.html (relative to the site root), '
+                         'leave the blog alone')
+    ap.add_argument('--force', action='store_true', help='overwrite an existing post/page')
     ap.add_argument('--dry-run', action='store_true', help='print the converted HTML, write nothing')
     args = ap.parse_args()
 
@@ -302,17 +314,39 @@ def main() -> None:
     date = datetime.date.fromisoformat(args.date) if args.date else datetime.date.today()
     pretty_date = f'{date.day} {MONTHS[date.month - 1]} {date.year}'
     title = args.title or note.stem
-    out = BLOG / f'{date.isoformat()}.html'
-    media_dir = BLOG / 'media' / date.isoformat()
+
+    if args.manual:
+        folder = (ROOT / args.manual.strip('/')).resolve()
+        if folder == ROOT or ROOT not in folder.parents:
+            sys.exit('--m needs a folder inside the site, e.g. --m 2027/games')
+        rel = folder.relative_to(ROOT)
+        if rel.parts[0].startswith(('_', '.')):
+            sys.exit(f'{rel}/ would not be published (folders starting with _ or . are skipped)')
+        out = folder / 'index.html'
+        media_dir = folder / 'media'
+        media_url = 'media'
+        root_prefix = '../' * len(rel.parts)
+        show_date = bool(args.date)
+        # A page inside another section (2027/games) links back to it (2027/).
+        back = (f'        <a class="back-link" href="../" aria-label="Back to {html.escape(rel.parent.name)}" '
+                f'title="Back to {html.escape(rel.parent.name)}"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>\n'
+                if len(rel.parts) > 1 else '')
+    else:
+        out = BLOG / f'{date.isoformat()}.html'
+        media_dir = BLOG / 'media' / date.isoformat()
+        media_url = f'media/{date.isoformat()}'
+        root_prefix = '../'
+        show_date = True
+        back = ''
 
     if out.exists() and not args.force and not args.dry_run:
-        sys.exit(f'{out.relative_to(ROOT)} already exists. '
-                 'Use --force to overwrite it, or --date for a different day.')
+        hint = '' if args.manual else ', or --date for a different day'
+        sys.exit(f'{out.relative_to(ROOT)} already exists. Use --force to overwrite it{hint}.')
     if not args.dry_run and media_dir.exists():
         shutil.rmtree(media_dir)  # re-publishing: drop images the note no longer uses
 
     vault = Vault(Vault.find_root(note))
-    converter = Converter(vault, media_dir, f'media/{date.isoformat()}', write_media=not args.dry_run)
+    converter = Converter(vault, media_dir, media_url, write_media=not args.dry_run)
     content = converter.convert(note)
     for warning in converter.warnings:
         print(f'warning: {warning}', file=sys.stderr)
@@ -321,15 +355,25 @@ def main() -> None:
         print(content)
         return
 
+    if show_date:
+        header = back + (f'        <h1 class="h3 mb-1">{html.escape(title)}</h1>\n'
+                  f'        <p class="small text-body-secondary">{pretty_date}</p>')
+    else:
+        header = back + f'        <h1 class="h3 mb-3">{html.escape(title)}</h1>'
     template = (TOOLS / 'post-template.html').read_text(encoding='utf-8')
     page = (template
+            .replace('{{ROOT}}', root_prefix)
             .replace('{{TITLE}}', html.escape(title))
-            .replace('{{DATE}}', pretty_date)
+            .replace('{{HEADER}}', header)
             .replace('{{CONTENT}}', content))  # last, so text in the note can't hit a placeholder
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding='utf-8')
-    add_to_index(out.name, f'{pretty_date}: {html.escape(title)}')
 
-    print(f'Wrote {out.relative_to(ROOT)} and added it to blog/index.html')
+    if args.manual:
+        print(f'Wrote {out.relative_to(ROOT)}')
+    else:
+        add_to_index(out.name, f'{pretty_date}: {html.escape(title)}')
+        print(f'Wrote {out.relative_to(ROOT)} and added it to blog/index.html')
     if converter.copied:
         print(f'Copied {len(converter.copied)} image(s) to {media_dir.relative_to(ROOT)}/')
 
