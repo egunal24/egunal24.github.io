@@ -20,9 +20,29 @@ Links point at folders (`blog/`, `career/`), which needs a web server to open ea
 python3 -m http.server
 ```
 
-## Writing a blog post
+## Writing blog posts and pages
 
-Posts are written in Obsidian and converted with a script that keeps the text and turns callouts into icon boxes. It doesn't bring along Obsidian's styling.
+Posts and pages are written in Obsidian and converted with `_tools/make_post.py`, which keeps the text and turns callouts into icon boxes. It doesn't bring along Obsidian's styling.
+
+### Quick reference
+
+Run these from the project folder:
+
+```sh
+# New blog post dated today
+python3 _tools/make_post.py "/path/to/vault/My Note.md"
+
+# Redo today's post after editing the note
+python3 _tools/make_post.py "/path/to/vault/My Note.md" --force
+
+# Standalone page at /2027/games/ (create, or redo with --force)
+python3 _tools/make_post.py "/path/to/vault/Games.md" --m 2027/games --force
+
+# Preview the HTML without writing anything
+python3 _tools/make_post.py "/path/to/vault/My Note.md" --dry-run
+```
+
+Put the note's path in double quotes and type it plainly, with no backslashes before spaces or `?`: `"/Users/me/Vault/Why?.md"`. Dragging the note from Finder into the terminal pastes a backslash-escaped path instead; use that without quotes, never both. Then preview locally, and commit and push to put it live.
 
 ### Requirements
 
