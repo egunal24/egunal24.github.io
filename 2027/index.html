@@ -17,6 +17,23 @@
       font-family: 'Figtree', sans-serif;
     }
 
+    /* Topographic texture over the page background (behind the navbar and cards) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: url("../images/topo.svg") repeat center / 900px;
+      background-position: calc(50% + var(--topo-x, 0px)) calc(50% + var(--topo-y, 0px));  /* moved by the script at the bottom */
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    /* Cards at 80% so the texture shows through slightly */
+    .card.bg-dark-subtle {
+      background-color: color-mix(in srgb, var(--bs-dark-bg-subtle) 80%, transparent) !important;
+    }
+
     p, li {
       font-weight: 300;
       color: #FFFFFF;
@@ -96,5 +113,16 @@
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script>
+    // Slide the background texture diagonally (down and left) as the page scrolls down
+    const root = document.documentElement;
+    const speed = 0.25;  // texture moves this many px per px scrolled
+    const moveTexture = () => {
+      root.style.setProperty('--topo-x', `${-scrollY * speed}px`);
+      root.style.setProperty('--topo-y', `${scrollY * speed}px`);
+    };
+    addEventListener('scroll', moveTexture, { passive: true });
+    moveTexture();  // in case the page opens already scrolled (e.g. after a reload)
+  </script>
 </body>
 </html>
