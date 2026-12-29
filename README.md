@@ -11,8 +11,27 @@ My personal website, live at [egeunal.net](https://egeunal.net). It's plain HTML
 | `career/` | Career page |
 | `2027/` | 2027 page, with `games/` and `books/` pages made by the script's manual mode |
 | `nsirin23/` | Birthday page |
+| `shared/` | `site.css` and `site.js`, used by every page (see below) |
 | `images/` | Photos, logo and favicons |
 | `_tools/` | Blog post tooling (folders starting with `_` aren't published) |
+
+### Shared files
+
+Every page links `shared/site.css` in its `<head>` and loads `shared/site.js` right after `<body>`:
+
+- `shared/site.css`: the font, text colors, card padding fix, the topographic background (`images/topo.svg`) and the see-through cards. Change these here, not in the pages.
+- `shared/site.js`: draws the navbar where its script tag is, and slides the background as you scroll. To add a page to the hamburger menu, add a line to its `menu` list. To change how fast the background moves, edit `speed`.
+
+Styles used by only one page, like the home page's photo grid, stay in that page's own `<style>`. A new page needs the two lines below, with `../` added for each folder level (for example `../shared/site.css` in `career/index.html`):
+
+```html
+<link href="shared/site.css" rel="stylesheet">   <!-- in <head>, after Bootstrap -->
+<script src="shared/site.js"></script>            <!-- first thing in <body> -->
+```
+
+Pages made with `_tools/make_post.py` get both automatically.
+
+## Local preview
 
 Links point at folders (`blog/`, `career/`), which needs a web server to open each folder's `index.html`. To preview locally, run this in the project folder and visit http://localhost:8000:
 

@@ -1,0 +1,39 @@
+/* Styles shared by every page. Page-specific styles stay in each page's <style>. */
+
+body {
+  font-family: 'Figtree', sans-serif;
+}
+
+/* Topographic texture over the page background (behind the navbar and cards).
+   shared/site.js slides it diagonally as the page scrolls. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../images/topo.svg") repeat center / 900px;
+  background-position: calc(50% + var(--topo-x, 0px)) calc(50% + var(--topo-y, 0px));
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* Cards at 60% so the texture shows through slightly */
+.card.bg-dark-subtle {
+  background-color: color-mix(in srgb, var(--bs-dark-bg-subtle) 60%, transparent) !important;
+}
+
+p, .card li {
+  font-weight: 300;
+  color: #FFFFFF;
+}
+
+/* Bootstrap adds space under every <p>/<ul>; drop it on the last one
+   so cards have equal padding top and bottom */
+.card-body > :last-child {
+  margin-bottom: 0;
+}
+
+.nav-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
