@@ -8,7 +8,9 @@ to it at the top of the list on blog/index.html. Nothing is committed or pushed.
 
 Embeds are resolved against the vault (the folder above the note that has .obsidian/):
     ![[Other Note]], ![[Note#Heading]], ![[Note#^block-id]]  -> that text, in a quote-style box
-    ![[picture.webp|400]]                                    -> copied to blog/media/YYYY-MM-DD/
+    ![[picture.webp|400]]                                    -> taken from the vault's bin/ folder (or
+                                                                anywhere else in the vault) and copied
+                                                                to blog/media/YYYY-MM-DD/
     [[Other Note]] links                                     -> numbered references at the end
 
 Manual mode makes a standalone page instead of a blog post:
@@ -58,7 +60,10 @@ COMMENT = re.compile(r'%%.*?%%', re.S)
 BLOCK_ID = re.compile(r'[ \t]+\^[A-Za-z0-9-]+[ \t]*$|^[ \t]*\^[A-Za-z0-9-]+[ \t]*$', re.M)
 
 IMAGE_EXTS = ('png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'avif', 'bmp')
-IMAGE_EMBED = re.compile(r'!\[\[([^\]|#]+\.(?:' + '|'.join(IMAGE_EXTS) + r'))(?:\|([^\]]*))?\]\]', re.I)
+# Spaces (including non-breaking ones) around the "|" are allowed, as in Obsidian: ![[pic.webp | 140]]
+IMAGE_EMBED = re.compile(r'!\[\[[^\S\n]*([^\]|#]+?\.(?:' + '|'.join(IMAGE_EXTS) + r'))[^\S\n]*(?:\|([^\]]*))?\]\]', re.I)
+# Folder in the vault where pasted images live; images are looked up here first
+ATTACHMENTS = 'bin'
 # A note embed on a line of its own, possibly inside a quote/callout ("> ![[Note]]")
 NOTE_EMBED_LINE = re.compile(r'^((?:[ \t]*>[ \t]?)*)[ \t]*!\[\[([^\]|#]+)(#[^\]|]*)?(?:\|[^\]]*)?\]\][ \t]*$', re.M)
 ANY_EMBED = re.compile(r'!\[\[([^\]]*)\]\]')
@@ -194,9 +199,11 @@ class Converter:
 
     def image_embed(self, m, source: Path) -> str:
         name, option = m.group(1).strip(), (m.group(2) or '').strip()
-        path = self.vault.find(name, source)
+        path = (self.vault.by_path.get(f'{ATTACHMENTS}/{name.lower()}')   # <vault>/bin/ first
+                or self.vault.find(name, source))                          # then anywhere in the vault
         if path is None:
-            self.warnings.append(f'Image not found, left out: ![[{name}]] in {source.name}')
+            self.warnings.append(f'Image not found in {ATTACHMENTS}/ or elsewhere in the vault, '
+                                 f'left out: ![[{name}]] in {source.name}')
             return ''
         if path not in self.copied:
             safe = re.sub(r'[^A-Za-z0-9._-]+', '-', path.name).strip('-')

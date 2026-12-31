@@ -107,7 +107,7 @@ This writes `2027/games/index.html` (the page is at `/2027/games/`), with the sa
 | `> [!warning] Title` callouts | Box with a matching [Bootstrap Icon](https://icons.getbootstrap.com) and colored border |
 | `[[Note]]` / `[[Note\|text]]` / `[[Note#Heading]]` | The text, plus a numbered reference to a "Referenced notes" list at the end |
 | `![[Note]]`, `![[Note#Heading]]`, `![[Note#^block-id]]` | That note, section or block pulled in from the vault, in a quote-style box with its name |
-| `![[image.webp]]`, `![[image.webp\|400]]` | Copied to `blog/media/YYYY-MM-DD/` and shown, at the given width if there is one |
+| `![[image.webp]]`, `![[image.webp\|400]]` | Taken from the vault's `bin/` folder (or anywhere else in the vault if it isn't there), copied to `blog/media/YYYY-MM-DD/` (or the page's `media/` in manual mode) and shown, at the given width if there is one |
 | `^block-ids`, `%% comments %%`, frontmatter | Removed |
 | Single line breaks | Kept as line breaks, as in Obsidian |
 
